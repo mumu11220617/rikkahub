@@ -1,0 +1,31 @@
+name: Apply Patch
+
+# 只在推送补丁载荷时触发，避免递归
+on:
+  push:
+    paths:
+      - 'tools/asr_patch.b64'
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply payload
+        run: |
+          base64 -d tools/asr_patch.b64 | xz -d | tar xf - -C .
+          echo '--- changed files ---'
+          git status --short
+
+      - name: Commit and push
+        run: |
+          git config user.name 'rikkahub-bot'
+          git config user.email 'rikkahub-bot@users.noreply.github.com'
+          git add -A
+          git commit -m 'feat(asr): 添加硅基流动 (SiliconFlow) ASR 提供商'
+          git push
