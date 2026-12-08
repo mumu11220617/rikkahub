@@ -1,10 +1,11 @@
 name: Apply Patch
 
-# 只在推送补丁载荷时触发，避免递归
+# 只在推送补丁载荷或本文件时触发
 on:
   push:
     paths:
-      - 'tools/asr_patch.b64'
+      - 'tools/asr_patch.p*'
+      - '.github/workflows/apply-patch.yml'
 
 jobs:
   apply:
@@ -18,7 +19,8 @@ jobs:
 
       - name: Apply payload
         run: |
-          base64 -d tools/asr_patch.b64 | xz -d | tar xf - -C .
+          cat tools/asr_patch.p00 tools/asr_patch.p01 tools/asr_patch.p02 tools/asr_patch.p03 \
+            | base64 -d | xz -d | tar xf - -C .
           echo '--- changed files ---'
           git status --short
 
