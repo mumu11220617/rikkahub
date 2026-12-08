@@ -19,6 +19,7 @@ import me.rerere.asr.providers.DashScopeASRController
 import me.rerere.asr.providers.DeepSeekASRController
 import me.rerere.asr.providers.MiMoASRController
 import me.rerere.asr.providers.OpenAIRealtimeASRController
+import me.rerere.asr.providers.SiliconFlowASRController
 import me.rerere.asr.providers.StepASRController
 import me.rerere.asr.providers.VolcengineASRController
 import me.rerere.rikkahub.data.datastore.SettingsStore
@@ -135,6 +136,11 @@ private class CustomAsrStateImpl(
             is ASRProviderSetting.DeepSeek -> {
                 if (provider.apiKey.isBlank()) return null
                 DeepSeekASRController(context, httpClient, provider)
+            }
+
+            is ASRProviderSetting.SiliconFlow -> {
+                if (provider.apiKey.isBlank()) return null
+                SiliconFlowASRController(context, httpClient, provider)
             }
         }
     }

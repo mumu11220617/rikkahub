@@ -28,6 +28,7 @@ val ASRProviderSetting.typeName: String
         is ASRProviderSetting.MiMo -> "MiMo"
         is ASRProviderSetting.Step -> "Step"
         is ASRProviderSetting.DeepSeek -> "DeepSeek"
+        is ASRProviderSetting.SiliconFlow -> "SiliconFlow"
     }
 
 @Composable
@@ -69,6 +70,7 @@ fun ASRProviderConfigure(
                 is ASRProviderSetting.MiMo -> miMoASRItems(setting, onValueChange)
                 is ASRProviderSetting.Step -> stepASRItems(setting, onValueChange)
                 is ASRProviderSetting.DeepSeek -> deepSeekASRItems(setting, onValueChange)
+                is ASRProviderSetting.SiliconFlow -> siliconFlowASRItems(setting, onValueChange)
             }
         }
     }
@@ -602,3 +604,74 @@ private fun CardGroupScope.deepSeekASRItems(
 }
 
 private val DEEPSEEK_ASR_SAMPLE_RATES = listOf(8000, 16000, 22050, 24000, 32000, 44100, 48000)
+
+private fun CardGroupScope.siliconFlowASRItems(
+    setting: ASRProviderSetting.SiliconFlow,
+    onValueChange: (ASRProviderSetting) -> Unit
+) {
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_api_key)) },
+        supportingContent = { Text("硅基流动控制台的 API Key") }
+    ) {
+        OutlinedTextField(
+            value = setting.apiKey,
+            onValueChange = { onValueChange(setting.copy(apiKey = it)) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("sk-...") }
+        )
+    }
+
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_base_url)) },
+        supportingContent = { Text("请求地址为 {Base URL}/v1/audio/transcriptions") }
+    ) {
+        OutlinedTextField(
+            value = setting.baseUrl,
+            onValueChange = { onValueChange(setting.copy(baseUrl = it)) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("https://api.siliconflow.cn") }
+        )
+    }
+
+    formItem(
+        headlineContent = { Text("Model") },
+        supportingContent = { Text("FunAudioLLM/SenseVoiceSmall（多语言） 或 TeleAI/TeleSpeechASR") }
+    ) {
+        OutlinedTextField(
+            value = setting.model,
+            onValueChange = { onValueChange(setting.copy(model = it)) },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("FunAudioLLM/SenseVoiceSmall") }
+        )
+    }
+
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_sample_rate)) },
+        supportingContent = { Text("录音采样率，16000 Hz 即可满足识别") }
+    ) {
+        SelectTextField(
+            value = "${setting.sampleRate} Hz",
+            options = DEEPSEEK_ASR_SAMPLE_RATES,
+            onOptionSelected = { onValueChange(setting.copy(sampleRate = it)) },
+            readOnly = true,
+            optionToString = { "$it Hz" },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    formItem(
+        headlineContent = { Text(stringResource(R.string.setting_asr_configure_segment_duration)) },
+        supportingContent = { Text("录音每满多少秒上传识别一段，0 表示停止录音时才上传。单段最长约 110 秒，超出会自动切段") }
+    ) {
+        OutlinedNumberInput(
+            value = setting.segmentDurationSec,
+            onValueChange = { value ->
+                if (value in 0..110) {
+                    onValueChange(setting.copy(segmentDurationSec = value))
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            label = "Segment Duration (s)"
+        )
+    }
+}

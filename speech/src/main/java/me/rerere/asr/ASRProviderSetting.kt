@@ -197,6 +197,31 @@ sealed class ASRProviderSetting {
             copy(id = id, name = name)
     }
 
+    /**
+     * 硅基流动 (SiliconFlow) 语音识别。接口 OpenAI 兼容:
+     * [POST {baseUrl}/v1/audio/transcriptions] multipart 上传 audio (file 字段) + model,
+     * 返回 {"text": "..."}, 非流式, 单次上限 1 小时 / 50 MiB。
+     * 客户端按 [segmentDurationSec] 分段上传 (WAV), 超过单次上限时会强制切段。
+     *
+     * 官方文档: https://docs.siliconflow.cn/api-reference/audio/create-audio-transcriptions
+     */
+    @Serializable
+    @SerialName("siliconflow")
+    data class SiliconFlow(
+        override val id: Uuid = Uuid.random(),
+        override val name: String = "SiliconFlow ASR",
+        val apiKey: String = "",
+        val baseUrl: String = "https://api.siliconflow.cn",
+        // FunAudioLLM/SenseVoiceSmall | TeleAI/TeleSpeechASR
+        val model: String = "FunAudioLLM/SenseVoiceSmall",
+        val sampleRate: Int = 16000,
+        // 每多少秒自动上传一段; 0 = 仅 stop() 时上传
+        val segmentDurationSec: Int = 30,
+    ) : ASRProviderSetting() {
+        override fun copyProvider(id: Uuid, name: String): ASRProviderSetting =
+            copy(id = id, name = name)
+    }
+
     companion object {
         val Types by lazy {
             listOf(
@@ -206,6 +231,7 @@ sealed class ASRProviderSetting {
                 MiMo::class,
                 Step::class,
                 DeepSeek::class,
+                SiliconFlow::class,
             )
         }
     }
