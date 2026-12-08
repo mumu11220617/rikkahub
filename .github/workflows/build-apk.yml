@@ -1,14 +1,38 @@
 name: Build APK
 
 # 手动触发：Actions -> Build APK -> Run workflow
-# 自动触发：push 到 master 时构建（改了代码就自动出包）
+# 自动触发：push 到 master（只推代码才构建，tools/ 载荷不触发）
 on:
   workflow_dispatch:
   push:
     branches: [master]
+    paths-ignore:
+      - 'tools/**'
+      - 'signing/**'
+      - '**/*.md'
 
 jobs:
+  # 排队里如果已经不是最新 commit，直接跳过，避免旧构建白烧时间
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - name: Check latest commit
+        id: c
+        run: |
+          LATEST=$(git ls-remote "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" refs/heads/master | head -1 | cut -f1)
+          echo "latest=$LATEST this=${{ github.sha }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$LATEST" = "${{ github.sha }}" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "stale build, skipping"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -37,7 +61,6 @@ jobs:
           cache: pnpm
           cache-dependency-path: web-ui/pnpm-lock.yaml
 
-      # gradle 的 buildWebUi 只跑 build 不跑 install，必须提前装依赖
       - name: Install web-ui dependencies
         working-directory: web-ui
         run: pnpm install --frozen-lockfile
