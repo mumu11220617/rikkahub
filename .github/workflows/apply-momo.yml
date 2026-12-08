@@ -3,7 +3,7 @@ name: Apply Patch Momo
 on:
   push:
     paths:
-      - 'tools/momo.p01'
+      - 'tools/m2.p07'
       - '.github/workflows/apply-momo.yml'
 
 jobs:
@@ -18,8 +18,10 @@ jobs:
 
       - name: Apply diff
         run: |
-          cat tools/momo.p00 tools/momo.p01 | base64 -d | xz -d > /tmp/momo.diff
-          wc -l /tmp/momo.diff
+          cat tools/m2.p00 tools/m2.p01 tools/m2.p02 tools/m2.p03 \
+              tools/m2.p04 tools/m2.p05 tools/m2.p06 tools/m2.p07 \
+              | base64 -d | xz -d > /tmp/momo.diff
+          wc -c /tmp/momo.diff
           git apply --whitespace=nowarn /tmp/momo.diff
           echo '--- changed ---'
           git status --short
