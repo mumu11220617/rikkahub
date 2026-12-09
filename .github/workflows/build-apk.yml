@@ -101,6 +101,8 @@ jobs:
           apply_patch h22 /tmp/proactive.diff
           # 主动联系最短 5 分钟（基线 = h22 应用后）
           apply_patch h23 /tmp/proactive2.diff
+          # 主动联系带「隔了多久」（基线 = h23 应用后）
+          apply_patch h24 /tmp/quietgap.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
