@@ -40,21 +40,19 @@ jobs:
         run: |
           git config user.email 'build@local'
           git config user.name 'build'
-          if [ -f tools/m2.p00 ]; then
-            cat tools/m2.p00 tools/m2.p01 tools/m2.p02 tools/m2.p03 \
-                tools/m2.p04 tools/m2.p05 tools/m2.p06 tools/m2.p07 \
-                | base64 -d | xz -d > /tmp/momo.diff
-            git apply --whitespace=nowarn /tmp/momo.diff && echo 'momo applied' || echo 'momo skipped'
+          # 朋友圈补丁
+          if [ -f tools/m2.b64 ]; then
+            base64 -d tools/m2.b64 | xz -d > /tmp/momo.diff
+            git apply --whitespace=nowarn /tmp/momo.diff || { echo '::error::m2 patch failed to apply'; exit 1; }
+            echo 'm2 applied'
           fi
-          if [ -f tools/h2.p00 ]; then
-            cat tools/h2.p00 tools/h2.p01 tools/h2.p02 tools/h2.p03 tools/h2.p04 \
-                tools/h2.p05 tools/h2.p06 tools/h2.p07 tools/h2.p08 tools/h2.p09 tools/h2.p10 \
-                | base64 -d | xz -d > /tmp/health.diff
-            git apply --whitespace=nowarn /tmp/health.diff && echo 'health applied' || echo 'health skipped'
+          # 健康页补丁
+          if [ -f tools/h2.b64 ]; then
+            base64 -d tools/h2.b64 | xz -d > /tmp/health.diff
+            git apply --whitespace=nowarn /tmp/health.diff || { echo '::error::h2 patch failed to apply'; exit 1; }
+            echo 'h2 applied'
           fi
-          sed -i 's/HugeIcons\.Add01/HugeIcons.MessageAdd01/' app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
-          sed -i 's/HugeIcons\.Add01/HugeIcons.Image02/' app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatDrawer.kt
-          echo '--- changed files ---'
+          echo '--- patched files ---'
           git status --short | head -20
 
       - name: Set up JDK 21
