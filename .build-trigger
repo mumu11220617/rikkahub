@@ -1,1 +1,1 @@
-2026-12-09T02:57Z  health: 修复 onFailure 里非挂起上下文调用 withContext
+2026-12-09T03:10Z  health: 直读 Health Connect（connect-client 1.1.0）
