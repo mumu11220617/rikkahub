@@ -58,6 +58,8 @@ jobs:
           apply_patch h4 /tmp/chatui.diff
           # 助手头像那一行兜底重写（基线 = h4 应用后）
           apply_patch h5 /tmp/avatar.diff
+          # 助手头像 + 名字无条件显示（基线 = h5 应用后）
+          apply_patch h6 /tmp/avatar2.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
