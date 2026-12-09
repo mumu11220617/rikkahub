@@ -89,6 +89,8 @@ jobs:
           apply_patch h16 /tmp/meetdate.diff
           # 猫耳气泡 + 默认聊天背景（基线 = 原始 master）
           apply_patch h17 /tmp/bubblebg.diff
+          # 「所有背景」「所有气泡」：自己传图（基线 = h17 应用后）
+          apply_patch h18 /tmp/skins.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
@@ -178,4 +180,4 @@ jobs:
             自动构建：commit `${{ github.sha }}`
 
             手机安装请选 `*-arm64-v8a-release.apk`。
-          files: app/build/outputs/apk/github/release/*.apk
+          files: app/build/outputs/github/release/*.apk
