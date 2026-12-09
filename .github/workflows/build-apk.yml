@@ -40,30 +40,24 @@ jobs:
         run: |
           git config user.email 'build@local'
           git config user.name 'build'
+          apply_patch() {
+            name=$1; tmp=$2
+            if [ -f "tools/$name.b64" ]; then
+              base64 -d "tools/$name.b64" | xz -d > "$tmp"
+              git apply --whitespace=nowarn "$tmp" || { echo "::error::$name patch failed to apply"; exit 1; }
+              echo "$name applied"
+            fi
+          }
           # 朋友圈补丁
-          if [ -f tools/m2.b64 ]; then
-            base64 -d tools/m2.b64 | xz -d > /tmp/momo.diff
-            git apply --whitespace=nowarn /tmp/momo.diff || { echo '::error::m2 patch failed to apply'; exit 1; }
-            echo 'm2 applied'
-          fi
+          apply_patch m2 /tmp/momo.diff
           # 健康页补丁
-          if [ -f tools/h2.b64 ]; then
-            base64 -d tools/h2.b64 | xz -d > /tmp/health.diff
-            git apply --whitespace=nowarn /tmp/health.diff || { echo '::error::h2 patch failed to apply'; exit 1; }
-            echo 'h2 applied'
-          fi
+          apply_patch h2 /tmp/health.diff
           # 月光蓝主题补丁
-          if [ -f tools/h3.b64 ]; then
-            base64 -d tools/h3.b64 | xz -d > /tmp/theme.diff
-            git apply --whitespace=nowarn /tmp/theme.diff || { echo '::error::h3 patch failed to apply'; exit 1; }
-            echo 'h3 applied'
-          fi
-          # 聊天页加载鲸鱼 + 助手头像兜底（基线 = h2/h3 应用后的状态，只动 ChatList.kt / ChatMessageAvatar.kt）
-          if [ -f tools/h4.b64 ]; then
-            base64 -d tools/h4.b64 | xz -d > /tmp/chatui.diff
-            git apply --whitespace=nowarn /tmp/chatui.diff || { echo '::error::h4 patch failed to apply'; exit 1; }
-            echo 'h4 applied'
-          fi
+          apply_patch h3 /tmp/theme.diff
+          # 聊天页加载鲸鱼 + 助手头像兜底（基线 = h2/h3 应用后，只动 ChatList.kt / ChatMessageAvatar.kt）
+          apply_patch h4 /tmp/chatui.diff
+          # 助手头像那一行兜底重写（基线 = h4 应用后）
+          apply_patch h5 /tmp/avatar.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
