@@ -79,6 +79,8 @@ jobs:
           apply_patch h8 /tmp/impression.diff
           # 日期分隔 + 纪念日标注 + 小动作（基线 = h2/h4 应用后）
           apply_patch h9 /tmp/chatday.diff
+          # 时光：milestones 时间线（基线 = h2/h7 应用后）
+          apply_patch h10 /tmp/milestone.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
