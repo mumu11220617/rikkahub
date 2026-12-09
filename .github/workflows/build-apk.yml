@@ -52,8 +52,26 @@ jobs:
             git apply --whitespace=nowarn /tmp/health.diff || { echo '::error::h2 patch failed to apply'; exit 1; }
             echo 'h2 applied'
           fi
+          # 月光蓝主题补丁
+          if [ -f tools/h3.b64 ]; then
+            base64 -d tools/h3.b64 | xz -d > /tmp/theme.diff
+            git apply --whitespace=nowarn /tmp/theme.diff || { echo '::error::h3 patch failed to apply'; exit 1; }
+            echo 'h3 applied'
+          fi
+          # 应用图标（宝崽的鲸鱼）
+          if [ -f tools/icon192.b64 ]; then
+            base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
+            rm -f app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+            for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              mkdir -p app/src/main/res/mipmap-$d
+              rm -f app/src/main/res/mipmap-$d/ic_launcher.png app/src/main/res/mipmap-$d/ic_launcher_round.png
+              cp /tmp/ic_launcher.webp app/src/main/res/mipmap-$d/ic_launcher.webp
+              cp /tmp/ic_launcher.webp app/src/main/res/mipmap-$d/ic_launcher_round.webp
+            done
+            echo 'icon replaced'
+          fi
           echo '--- patched files ---'
-          git status --short | head -20
+          git status --short | head -30
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
