@@ -97,6 +97,8 @@ jobs:
           apply_patch h20 /tmp/automoment.diff
           # 气泡装饰：助手/自己分开 + 完整显示（基线 = h19 应用后）
           apply_patch h21 /tmp/decor2.diff
+          # 主动联系 + 装饰位置（基线 = h20/h21 应用后）
+          apply_patch h22 /tmp/proactive.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
