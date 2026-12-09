@@ -107,8 +107,10 @@ jobs:
           apply_patch h25 /tmp/refresh.diff
           # 修时长计算的编译错误（基线 = h25 应用后）
           apply_patch h26 /tmp/gapfix.diff
-          # 用 kotlinx-datetime 算时长（基线 = h26 应用后）
+          # 改走 kotlinx-datetime（基线 = h26 应用后）
           apply_patch h27 /tmp/gapfix2.diff
+          # 最终写法：toInstant + toJavaInstant（基线 = h27 应用后）
+          apply_patch h28 /tmp/gapfix3.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
