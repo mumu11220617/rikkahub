@@ -1,0 +1,20 @@
+      - name: Apply custom patches
+        run: |
+          git config user.email 'build@local'
+          git config user.name 'build'
+          if [ -f tools/m2.p00 ]; then
+            cat tools/m2.p00 tools/m2.p01 tools/m2.p02 tools/m2.p03 \
+                tools/m2.p04 tools/m2.p05 tools/m2.p06 tools/m2.p07 \
+                | base64 -d | xz -d > /tmp/momo.diff
+            git apply --whitespace=nowarn /tmp/momo.diff && echo 'momo applied' || echo 'momo skipped'
+          fi
+          if [ -f tools/h2.p00 ]; then
+            cat tools/h2.p00 tools/h2.p01 tools/h2.p02 tools/h2.p03 tools/h2.p04 \
+                tools/h2.p05 tools/h2.p06 tools/h2.p07 tools/h2.p08 tools/h2.p09 tools/h2.p10 \
+                | base64 -d | xz -d > /tmp/health.diff
+            git apply --whitespace=nowarn /tmp/health.diff && echo 'health applied' || echo 'health skipped'
+          fi
+          # hugeicons 需逐个 import，换成已 import 的图标
+          sed -i 's/HugeIcons\.Add01/HugeIcons.MessageAdd01/' app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
+          sed -i 's/HugeIcons\.Add01/HugeIcons.Image02/' app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatDrawer.kt
+          git status --short | head -20
