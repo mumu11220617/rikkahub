@@ -87,10 +87,12 @@ jobs:
           apply_patch h15 /tmp/healthpage.diff
           # 时光自动补一条「相遇」（基线 = h10/h11/h12 应用后）
           apply_patch h16 /tmp/meetdate.diff
-          # 猫耳气泡 + 默认聊天背景（基线 = 原始 master）
+          # 默认聊天背景（基线 = 原始 master）
           apply_patch h17 /tmp/bubblebg.diff
           # 「所有背景」「所有气泡」：自己传图（基线 = h17 应用后）
           apply_patch h18 /tmp/skins.diff
+          # 撤掉尖角 + 「气泡装饰素材」（基线 = h18 应用后）
+          apply_patch h19 /tmp/decor.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
