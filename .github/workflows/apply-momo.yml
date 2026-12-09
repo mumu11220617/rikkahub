@@ -3,8 +3,9 @@ name: Apply Patch Momo
 on:
   push:
     paths:
-      - 'tools/m2.p07'
+      - 'tools/h2.p10'
       - '.github/workflows/apply-momo.yml'
+  workflow_dispatch:
 
 jobs:
   apply:
@@ -16,13 +17,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Apply diff
+      - name: Apply diffs
         run: |
           cat tools/m2.p00 tools/m2.p01 tools/m2.p02 tools/m2.p03 \
               tools/m2.p04 tools/m2.p05 tools/m2.p06 tools/m2.p07 \
               | base64 -d | xz -d > /tmp/momo.diff
-          wc -c /tmp/momo.diff
+          cat tools/h2.p00 tools/h2.p01 tools/h2.p02 tools/h2.p03 tools/h2.p04 \
+              tools/h2.p05 tools/h2.p06 tools/h2.p07 tools/h2.p08 tools/h2.p09 tools/h2.p10 \
+              | base64 -d | xz -d > /tmp/health.diff
+          wc -c /tmp/momo.diff /tmp/health.diff
           git apply --whitespace=nowarn /tmp/momo.diff
+          git apply --whitespace=nowarn /tmp/health.diff
           echo '--- changed ---'
           git status --short
 
@@ -31,5 +36,11 @@ jobs:
           git config user.name 'rikkahub-bot'
           git config user.email 'rikkahub-bot@users.noreply.github.com'
           git add -A
-          git commit -m 'feat(momo): 顶栏朋友圈入口 + 一次性注入'
-          git push
+          git commit -m 'feat(momo,health): 朋友圈入口 + 健康页'
+          for i in 1 2 3; do
+            git fetch origin master
+            git rebase origin/master || git rebase --abort || true
+            if git push origin HEAD:master; then echo 'pushed ok'; exit 0; fi
+            sleep 5
+          done
+          echo 'push failed'; exit 1
