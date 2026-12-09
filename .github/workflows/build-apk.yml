@@ -93,6 +93,18 @@ jobs:
             done
             echo 'icon replaced'
           fi
+          # 透明底鲸鱼：盖掉带白底的那张（一份 192px 图铺满所有密度）
+          if has_patch whale; then
+            b64_of whale | base64 -d > /tmp/whale_icon.webp
+            rm -f app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+            for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              mkdir -p app/src/main/res/mipmap-$d
+              rm -f app/src/main/res/mipmap-$d/ic_launcher.png app/src/main/res/mipmap-$d/ic_launcher_round.png
+              cp /tmp/whale_icon.webp app/src/main/res/mipmap-$d/ic_launcher.webp
+              cp /tmp/whale_icon.webp app/src/main/res/mipmap-$d/ic_launcher_round.webp
+            done
+            echo 'transparent whale icon applied'
+          fi
           echo '--- patched files ---'
           git status --short | head -30
 
