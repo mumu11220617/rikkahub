@@ -40,10 +40,23 @@ jobs:
         run: |
           git config user.email 'build@local'
           git config user.name 'build'
+          # 补丁要么是单个 tools/<name>.b64，要么是分块的 tools/<name>.p00 p01 ...
+          b64_of() {
+            name=$1
+            if [ -f "tools/$name.b64" ]; then
+              cat "tools/$name.b64"
+            else
+              cat tools/"$name".p* 2>/dev/null
+            fi
+          }
+          has_patch() {
+            name=$1
+            [ -f "tools/$name.b64" ] || ls tools/"$name".p00 >/dev/null 2>&1
+          }
           apply_patch() {
             name=$1; tmp=$2
-            if [ -f "tools/$name.b64" ]; then
-              base64 -d "tools/$name.b64" | xz -d > "$tmp"
+            if has_patch "$name"; then
+              b64_of "$name" | base64 -d | xz -d > "$tmp"
               git apply --whitespace=nowarn "$tmp" || { echo "::error::$name patch failed to apply"; exit 1; }
               echo "$name applied"
             fi
@@ -54,12 +67,14 @@ jobs:
           apply_patch h2 /tmp/health.diff
           # 月光蓝主题补丁
           apply_patch h3 /tmp/theme.diff
-          # 聊天页加载鲸鱼 + 助手头像兜底（基线 = h2/h3 应用后，只动 ChatList.kt / ChatMessageAvatar.kt）
+          # 聊天页加载鲸鱼 + 助手头像兜底（基线 = h2/h3 应用后）
           apply_patch h4 /tmp/chatui.diff
           # 助手头像那一行兜底重写（基线 = h4 应用后）
           apply_patch h5 /tmp/avatar.diff
           # 助手头像 + 名字无条件显示（基线 = h5 应用后）
           apply_patch h6 /tmp/avatar2.diff
+          # 约定的日子 / 对你的印象（基线 = 原始 master，和上面几个零交集）
+          apply_patch h7 /tmp/keepsake.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
