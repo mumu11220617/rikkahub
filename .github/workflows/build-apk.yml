@@ -83,6 +83,8 @@ jobs:
           apply_patch h13 /tmp/importfix.diff
           # 朋友圈：九宫格 + 头图 + 头像昵称（基线 = h1 的 momo 文件）
           apply_patch h14 /tmp/momogrid.diff
+          # 健康页去掉内部 Dialog，改成真·整页路由页（基线 = h2/h3 应用后）
+          apply_patch h15 /tmp/healthpage.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
