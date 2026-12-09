@@ -1,7 +1,5 @@
 name: Build APK
 
-# 手动触发：Actions -> Build APK -> Run workflow
-# 自动触发：push 到 master（推工具载荷不触发）
 on:
   workflow_dispatch:
   push:
@@ -21,12 +19,10 @@ jobs:
         id: c
         run: |
           LATEST=$(git ls-remote "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" refs/heads/master | head -1 | cut -f1)
-          echo "latest=$LATEST this=${{ github.sha }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$LATEST" = "${{ github.sha }}" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "stale build, skipping"
           fi
 
   build:
@@ -40,7 +36,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 把自定义补丁应用到工作区（仓库源码不含这些改动，所以每次构建前现打）
       - name: Apply custom patches
         run: |
           git config user.email 'build@local'
@@ -57,6 +52,9 @@ jobs:
                 | base64 -d | xz -d > /tmp/health.diff
             git apply --whitespace=nowarn /tmp/health.diff && echo 'health applied' || echo 'health skipped'
           fi
+          sed -i 's/HugeIcons\.Add01/HugeIcons.MessageAdd01/' app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatPage.kt
+          sed -i 's/HugeIcons\.Add01/HugeIcons.Image02/' app/src/main/java/me/rerere/rikkahub/ui/pages/chat/ChatDrawer.kt
+          echo '--- changed files ---'
           git status --short | head -20
 
       - name: Set up JDK 21
@@ -96,7 +94,6 @@ jobs:
           base64 -d signing/rikkahub-fork.b64 > app/app.key
           printf 'storeFile=app.key\nstorePassword=DingDongBao2026\nkeyAlias=rikkahub-fork\nkeyPassword=DingDongBao2026\n' > local.properties
           cp signing/google-services.json app/google-services.json
-          ls -l app/app.key local.properties app/google-services.json
 
       - name: Build GitHub release APK
         run: |
