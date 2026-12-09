@@ -113,6 +113,8 @@ jobs:
           apply_patch h28 /tmp/gapfix3.diff
           # 每轮注入当前时间 + 心声（基线 = h28 应用后）
           apply_patch h29 /tmp/timeheart.diff
+          # 心声要求改贴到最新一条消息上（基线 = h29 应用后）
+          apply_patch h30 /tmp/hearthint.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
