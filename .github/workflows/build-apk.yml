@@ -79,6 +79,8 @@ jobs:
           apply_patch h11 /tmp/fullscreen.diff
           # 健康 / 时光接进路由（基线 = h11 应用后）
           apply_patch h12 /tmp/routenav.diff
+          # 补 h12 漏删的那行 import（基线 = h12 应用后）
+          apply_patch h13 /tmp/importfix.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
