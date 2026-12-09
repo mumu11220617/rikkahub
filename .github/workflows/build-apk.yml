@@ -73,10 +73,12 @@ jobs:
           apply_patch h5 /tmp/avatar.diff
           # 助手头像 + 名字无条件显示（基线 = h5 应用后）
           apply_patch h6 /tmp/avatar2.diff
-          # 约定的日子 / 对你的印象（基线 = 原始 master，和上面几个零交集）
+          # 约定的日子 / 对你的印象（基线 = 原始 master）
           apply_patch h7 /tmp/keepsake.diff
           # 印象条目点开看全文（基线 = h7 应用后）
           apply_patch h8 /tmp/impression.diff
+          # 日期分隔 + 纪念日标注 + 小动作（基线 = h2/h4 应用后）
+          apply_patch h9 /tmp/chatday.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
@@ -142,7 +144,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rikkahub-apk
-          path: app/build/outputs/github/release/*.apk
+          path: app/build/outputs/apk/github/release/*.apk
 
       - name: Publish to Releases
         uses: softprops/action-gh-release@v2
