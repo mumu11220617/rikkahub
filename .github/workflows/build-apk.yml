@@ -61,26 +61,22 @@ jobs:
               echo "$name applied"
             fi
           }
-          # 朋友圈补丁
           apply_patch m2 /tmp/momo.diff
-          # 健康页补丁
           apply_patch h2 /tmp/health.diff
-          # 月光蓝主题补丁
           apply_patch h3 /tmp/theme.diff
           # 聊天页加载鲸鱼 + 助手头像兜底（基线 = h2/h3 应用后）
           apply_patch h4 /tmp/chatui.diff
-          # 助手头像那一行兜底重写（基线 = h4 应用后）
           apply_patch h5 /tmp/avatar.diff
-          # 助手头像 + 名字无条件显示（基线 = h5 应用后）
           apply_patch h6 /tmp/avatar2.diff
           # 约定的日子 / 对你的印象（基线 = 原始 master）
           apply_patch h7 /tmp/keepsake.diff
-          # 印象条目点开看全文（基线 = h7 应用后）
           apply_patch h8 /tmp/impression.diff
           # 日期分隔 + 纪念日标注 + 小动作（基线 = h2/h4 应用后）
           apply_patch h9 /tmp/chatday.diff
           # 时光：milestones 时间线（基线 = h2/h7 应用后）
           apply_patch h10 /tmp/milestone.diff
+          # 健康 / 时光改成全屏面板（基线 = h10 应用后）
+          apply_patch h11 /tmp/fullscreen.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
