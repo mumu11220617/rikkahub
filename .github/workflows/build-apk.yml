@@ -95,6 +95,8 @@ jobs:
           apply_patch h19 /tmp/decor.diff
           # 助手自己发朋友圈（基线 = 原始 master + m2）
           apply_patch h20 /tmp/automoment.diff
+          # 气泡装饰：助手/自己分开 + 完整显示（基线 = h19 应用后）
+          apply_patch h21 /tmp/decor2.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
