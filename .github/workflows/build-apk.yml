@@ -58,6 +58,12 @@ jobs:
             git apply --whitespace=nowarn /tmp/theme.diff || { echo '::error::h3 patch failed to apply'; exit 1; }
             echo 'h3 applied'
           fi
+          # 聊天页加载鲸鱼 + 助手头像兜底（基线 = h2/h3 应用后的状态，只动 ChatList.kt / ChatMessageAvatar.kt）
+          if [ -f tools/h4.b64 ]; then
+            base64 -d tools/h4.b64 | xz -d > /tmp/chatui.diff
+            git apply --whitespace=nowarn /tmp/chatui.diff || { echo '::error::h4 patch failed to apply'; exit 1; }
+            echo 'h4 applied'
+          fi
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
