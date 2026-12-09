@@ -75,8 +75,10 @@ jobs:
           apply_patch h9 /tmp/chatday.diff
           # 时光：milestones 时间线（基线 = h2/h7 应用后）
           apply_patch h10 /tmp/milestone.diff
-          # 健康 / 时光改成全屏面板（基线 = h10 应用后）
+          # 全屏面板（基线 = h10 应用后）
           apply_patch h11 /tmp/fullscreen.diff
+          # 健康 / 时光接进路由（基线 = h11 应用后）
+          apply_patch h12 /tmp/routenav.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
