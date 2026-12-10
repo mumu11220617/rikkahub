@@ -121,6 +121,8 @@ jobs:
           apply_patch h32 /tmp/momoauthor.diff
           # 去掉硬编码的关系定义（基线 = h32 应用后）
           apply_patch h33 /tmp/momoword.diff
+          # 心声也去思考链里找（基线 = h33 应用后）
+          apply_patch h34 /tmp/heartcot.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
