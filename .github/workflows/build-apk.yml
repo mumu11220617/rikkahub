@@ -117,6 +117,8 @@ jobs:
           apply_patch h30 /tmp/hearthint.diff
           # 修解析顺序 + 入口改成点头像（基线 = h30 应用后）
           apply_patch h31 /tmp/heartfix.diff
+          # 朋友圈区分作者 + 生成带记忆（基线 = h31 应用后）
+          apply_patch h32 /tmp/momoauthor.diff
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
