@@ -131,10 +131,11 @@ jobs:
           apply_patch h37 /tmp/iconfix.diff
           # 图标改成文字，不再依赖图标库（基线 = h37 应用后）
           apply_patch h38 /tmp/icontext.diff
-          # 表情包按钮的爪印图（白底已抠透明）
+          # 表情包按钮的爪印图（透明底 PNG，不能用 webp：有损会在某些设备上丢 alpha）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
-            base64 -d tools/stickerbtn.b64 > app/src/main/res/drawable/sticker_button.webp
+            rm -f app/src/main/res/drawable/sticker_button.webp
+            base64 -d tools/stickerbtn.b64 > app/src/main/res/drawable/sticker_button.png
             echo 'sticker button icon applied'
           fi
           # 应用图标（宝崽的鲸鱼）
