@@ -135,6 +135,8 @@ jobs:
           apply_patch h39 /tmp/stickerboth.diff
           # 称呼改用设置里的昵称（基线 = h39 应用后）
           apply_patch h40 /tmp/username.diff
+          # 心声改成自然语言，留在思考链里（基线 = h40 应用后）
+          apply_patch h41 /tmp/heartvoice.diff
           # 表情包按钮的爪印图（lossless WebP，PNG 会让 aapt2 崩）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
