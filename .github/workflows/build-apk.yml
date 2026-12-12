@@ -137,12 +137,20 @@ jobs:
           apply_patch h40 /tmp/username.diff
           # 心声改成自然语言，留在思考链里（基线 = h40 应用后）
           apply_patch h41 /tmp/heartvoice.diff
+          # 表情分组名解析 + 心声移入思考链 + 小动作按钮透明（基线 = h41 应用后）
+          apply_patch h42 /tmp/fix42.diff
           # 表情包按钮的爪印图（lossless WebP，PNG 会让 aapt2 崩）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
             rm -f app/src/main/res/drawable/sticker_button.png
             base64 -d tools/stickerbtn.b64 > app/src/main/res/drawable/sticker_button.webp
             echo 'sticker button icon applied'
+          fi
+          # 小动作按钮的鲸鱼图（换成宝崽画的那只，透明底 WebP）
+          if [ -f tools/momoaction.b64 ]; then
+            mkdir -p app/src/main/res/drawable
+            base64 -d tools/momoaction.b64 > app/src/main/res/drawable/momo_action.webp
+            echo 'momo action icon applied'
           fi
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
