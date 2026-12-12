@@ -131,6 +131,8 @@ jobs:
           apply_patch h37 /tmp/iconfix.diff
           # 图标改成文字，不再依赖图标库（基线 = h37 应用后）
           apply_patch h38 /tmp/icontext.diff
+          # 表情包双向：读懂她发的 + 助手会发（基线 = h38 应用后）
+          apply_patch h39 /tmp/stickerboth.diff
           # 表情包按钮的爪印图（lossless WebP，PNG 会让 aapt2 崩）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
