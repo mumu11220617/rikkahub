@@ -127,6 +127,8 @@ jobs:
           apply_patch h35 /tmp/momoactionname.diff
           # 表情包：数据层 + 设置页 + 聊天面板（基线 = h35 应用后）
           apply_patch h36 /tmp/sticker.diff
+          # 修图标引用（基线 = h36 应用后）
+          apply_patch h37 /tmp/iconfix.diff
           # 表情包按钮的爪印图（白底已抠透明）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
