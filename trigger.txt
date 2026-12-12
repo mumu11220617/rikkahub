@@ -1,1 +1,1 @@
-build trigger 2026-12-09 09:29 - icon fix v2
+build trigger 2026-12-12 15:20 - h45 fix: strip assistant images before request (DeepSeek 400)
