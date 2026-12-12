@@ -129,6 +129,8 @@ jobs:
           apply_patch h36 /tmp/sticker.diff
           # 修图标引用（基线 = h36 应用后）
           apply_patch h37 /tmp/iconfix.diff
+          # 图标改成文字，不再依赖图标库（基线 = h37 应用后）
+          apply_patch h38 /tmp/icontext.diff
           # 表情包按钮的爪印图（白底已抠透明）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
