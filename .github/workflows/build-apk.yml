@@ -125,6 +125,14 @@ jobs:
           apply_patch h34 /tmp/heartcot.diff
           # 小动作名字动态化（基线 = h34 应用后）
           apply_patch h35 /tmp/momoactionname.diff
+          # 表情包：数据层 + 设置页 + 聊天面板（基线 = h35 应用后）
+          apply_patch h36 /tmp/sticker.diff
+          # 表情包按钮的爪印图（白底已抠透明）
+          if [ -f tools/stickerbtn.b64 ]; then
+            mkdir -p app/src/main/res/drawable
+            base64 -d tools/stickerbtn.b64 > app/src/main/res/drawable/sticker_button.webp
+            echo 'sticker button icon applied'
+          fi
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
