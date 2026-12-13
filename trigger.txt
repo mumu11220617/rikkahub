@@ -1,1 +1,1 @@
-build trigger 2026-12-13 21:15 - h48: game lobby entry in drawer
+build trigger 2026-12-13 21:18 - h48 rebuild (patch verified by blob sha)
