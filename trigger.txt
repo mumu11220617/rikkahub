@@ -1,1 +1,1 @@
-build trigger 2026-12-13 21:18 - h48 rebuild (patch verified by blob sha)
+build trigger 2026-12-13 21:36 - h49: game entry moved to avatar row
