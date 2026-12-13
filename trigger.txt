@@ -1,1 +1,1 @@
-build trigger 2026-12-14 07:16 - h58: gomoku 4-ply search with alpha-beta
+build trigger 2026-12-14 07:36 - h59: last-move marker + gomoku VCF chase + deeper search
