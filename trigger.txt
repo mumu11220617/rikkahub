@@ -1,1 +1,1 @@
-build trigger 2026-12-14 07:12 - h57: gomoku ai looks two moves ahead
+build trigger 2026-12-14 07:13 - h57 rebuild with fixed p11
