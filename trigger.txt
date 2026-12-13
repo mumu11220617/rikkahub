@@ -1,1 +1,1 @@
-build trigger 2026-12-13 21:36 - h49: game entry moved to avatar row
+build trigger 2026-12-13 21:56 - h50: game list + sticker memory match
