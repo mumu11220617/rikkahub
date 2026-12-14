@@ -151,6 +151,8 @@ jobs:
           git show fab37ce15:tools/extra2.b64 > tools/extra2.b64
           # 第二段增量（更小的改动走这里，省得每次重传整包）
           apply_patch extra2 /tmp/extra2.diff
+          # h79 入睡时间取第一段真正睡着的，不把躺下刷手机算进去（基线 = extra2 应用后）
+          apply_patch h79 /tmp/sleepfix.diff
           # 表情包按钮的爪印图（lossless WebP，PNG 会让 aapt2 崩）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
