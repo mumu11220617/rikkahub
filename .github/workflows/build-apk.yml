@@ -111,55 +111,6 @@ jobs:
           apply_patch h27 /tmp/gapfix2.diff
           # 最终写法：toInstant + toJavaInstant（基线 = h27 应用后）
           apply_patch h28 /tmp/gapfix3.diff
-          # 每轮注入当前时间 + 心声（基线 = h28 应用后）
-          apply_patch h29 /tmp/timeheart.diff
-          # 心声要求改贴到最新一条消息上（基线 = h29 应用后）
-          apply_patch h30 /tmp/hearthint.diff
-          # 修解析顺序 + 入口改成点头像（基线 = h30 应用后）
-          apply_patch h31 /tmp/heartfix.diff
-          # 朋友圈区分作者 + 生成带记忆（基线 = h31 应用后）
-          apply_patch h32 /tmp/momoauthor.diff
-          # 去掉硬编码的关系定义（基线 = h32 应用后）
-          apply_patch h33 /tmp/momoword.diff
-          # 心声也去思考链里找（基线 = h33 应用后）
-          apply_patch h34 /tmp/heartcot.diff
-          # 小动作名字动态化（基线 = h34 应用后）
-          apply_patch h35 /tmp/momoactionname.diff
-          # 表情包：数据层 + 设置页 + 聊天面板（基线 = h35 应用后）
-          apply_patch h36 /tmp/sticker.diff
-          # 修图标引用（基线 = h36 应用后）
-          apply_patch h37 /tmp/iconfix.diff
-          # 图标改成文字，不再依赖图标库（基线 = h37 应用后）
-          apply_patch h38 /tmp/icontext.diff
-          # 表情包双向：读懂她发的 + 助手会发（基线 = h38 应用后）
-          apply_patch h39 /tmp/stickerboth.diff
-          # 称呼改用设置里的昵称（基线 = h39 应用后）
-          apply_patch h40 /tmp/username.diff
-          # 心声改成自然语言，留在思考链里（基线 = h40 应用后）
-          apply_patch h41 /tmp/heartvoice.diff
-          # 表情分组名解析 + 心声移入思考链 + 小动作按钮透明（基线 = h41 应用后）
-          apply_patch h42 /tmp/fix42.diff
-          # 修 Reasoning 时间戳类型（基线 = h42 应用后）
-          apply_patch h43 /tmp/fix43.diff
-          # 表情包按空格/包含关系匹配名字 + 心声括号段渲染成卡片（基线 = h43 应用后）
-          apply_patch h44 /tmp/fix44.diff
-          # 增量补丁：h44 之后的新改动都放这儿（tools/extra.b64，单文件，不用分片）
-          apply_patch extra /tmp/extra.diff
-          # 第二段增量（更小的改动走这里，省得每次重传整包）
-          apply_patch extra2 /tmp/extra2.diff
-          # 表情包按钮的爪印图（lossless WebP，PNG 会让 aapt2 崩）
-          if [ -f tools/stickerbtn.b64 ]; then
-            mkdir -p app/src/main/res/drawable
-            rm -f app/src/main/res/drawable/sticker_button.png
-            base64 -d tools/stickerbtn.b64 > app/src/main/res/drawable/sticker_button.webp
-            echo 'sticker button icon applied'
-          fi
-          # 小动作按钮的鲸鱼图（换成宝崽画的那只，透明底 WebP）
-          if [ -f tools/momoaction.b64 ]; then
-            mkdir -p app/src/main/res/drawable
-            base64 -d tools/momoaction.b64 > app/src/main/res/drawable/momo_action.webp
-            echo 'momo action icon applied'
-          fi
           # 应用图标（宝崽的鲸鱼）
           if [ -f tools/icon192.b64 ]; then
             base64 -d tools/icon192.b64 > /tmp/ic_launcher.webp
@@ -183,6 +134,15 @@ jobs:
               cp /tmp/whale_icon.webp app/src/main/res/mipmap-$d/ic_launcher_round.webp
             done
             echo 'transparent whale icon applied'
+          fi
+          # 桌面小卡片的立绘：烤好圆角的 WebP（PNG 会让 aapt2 崩，所以一律 WebP）
+          if has_patch portrait; then
+            mkdir -p app/src/main/res/drawable-nodpi
+            b64_of portrait | base64 -d > app/src/main/res/drawable-nodpi/widget_portrait.webp
+            echo 'widget portrait applied'
+          else
+            echo 'ERROR: tools/portrait.b64 missing but widget_dingdong.xml references @drawable/widget_portrait'
+            exit 1
           fi
           echo '--- patched files ---'
           git status --short | head -30
