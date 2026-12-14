@@ -1,1 +1,1 @@
-build trigger 2026-12-14 09:31 - h64: netease music (qr login, search, stream, lyric)
+build trigger 2026-12-14 10:05 - h65 music ui + h66 duration fix
