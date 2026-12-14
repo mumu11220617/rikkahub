@@ -153,6 +153,12 @@ jobs:
           apply_patch extra2 /tmp/extra2.diff
           # h79 入睡时间取第一段真正睡着的，不把躺下刷手机算进去（基线 = extra2 应用后）
           apply_patch h79 /tmp/sleepfix.diff
+          # h80 起：小补丁自动按名字顺序应用（tools/h8x.b64、tools/h9x.b64），以后加补丁只上传 b64，不用再动 workflow
+          for p in tools/h8[0-9].b64 tools/h9[0-9].b64; do
+            [ -f "$p" ] || continue
+            n=$(basename "$p" .b64)
+            apply_patch "$n" "/tmp/$n.diff"
+          done
           # 表情包按钮的爪印图（lossless WebP，PNG 会让 aapt2 崩）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
