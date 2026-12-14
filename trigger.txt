@@ -1,1 +1,1 @@
-build trigger 2026-12-14 14:30 - h77 rollback widget + early crash handler
+build trigger 2026-12-14 14:50 - bisect h71+sleep
