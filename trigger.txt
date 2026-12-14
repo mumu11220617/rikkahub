@@ -1,1 +1,1 @@
-build trigger 2026-12-14 14:20 - h76 crash log to downloads
+build trigger 2026-12-14 14:30 - h77 rollback widget + early crash handler
