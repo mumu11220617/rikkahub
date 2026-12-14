@@ -145,6 +145,8 @@ jobs:
           apply_patch h44 /tmp/fix44.diff
           # 增量补丁：h44 之后的新改动都放这儿（tools/extra.b64，单文件，不用分片）
           apply_patch extra /tmp/extra.diff
+          # 第二段增量（更小的改动走这里，省得每次重传整包）
+          apply_patch extra2 /tmp/extra2.diff
           # 表情包按钮的爪印图（lossless WebP，PNG 会让 aapt2 崩）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
