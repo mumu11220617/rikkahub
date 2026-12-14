@@ -1,1 +1,1 @@
-build trigger 2026-12-14 08:03 - h60: gomoku report only on button tap
+build trigger 2026-12-14 08:35 - h61: turtle soup (soup bank + host judge + co-op guessing + resume)
