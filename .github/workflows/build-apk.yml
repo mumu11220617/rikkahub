@@ -143,6 +143,8 @@ jobs:
           apply_patch h43 /tmp/fix43.diff
           # 表情包按空格/包含关系匹配名字 + 心声括号段渲染成卡片（基线 = h43 应用后）
           apply_patch h44 /tmp/fix44.diff
+          # 增量补丁：h44 之后的新改动都放这儿（tools/extra.b64，单文件，不用分片）
+          apply_patch extra /tmp/extra.diff
           # 表情包按钮的爪印图（lossless WebP，PNG 会让 aapt2 崩）
           if [ -f tools/stickerbtn.b64 ]; then
             mkdir -p app/src/main/res/drawable
