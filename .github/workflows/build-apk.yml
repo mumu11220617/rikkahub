@@ -38,6 +38,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      # 临时补丁：h113（语音消息）太大，从外部取回来；取不到就跳过（老流程照跑）
+      - name: Fetch h113 patch
+        run: |
+          set -e
+          if [ ! -f tools/h113.b64 ]; then
+            curl -sSL --retry 3 -o tools/h113.b64 "https://tmpfiles.org/dl/1798353753.4799c5bd07667923/w1ANxKVMnYdi/h113.b64"
+            echo "978a29a742c115bdca0a721186ffdc1eaf1474f080fd9f64f311730e7f5e361a  tools/h113.b64" | sha256sum -c -
+          fi
+
       - name: Apply custom patches
         run: |
           git config user.email 'build@local'
@@ -198,6 +207,19 @@ jobs:
           fi
           echo '--- patched files ---'
           git status --short | head -30
+
+      # 语音消息用：sherpa-onnx 1.12.20 的 jar + arm64 运行库（APK 里只带 arm64 那份）
+      - name: Fetch sherpa-onnx (voice message)
+        run: |
+          set -e
+          curl -sSL --retry 3 -o /tmp/sherpa.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.20/sherpa-onnx-1.12.20.aar
+          rm -rf /tmp/sherpa_x && mkdir -p /tmp/sherpa_x && cd /tmp/sherpa_x
+          unzip -o -q /tmp/sherpa.aar classes.jar
+          mkdir -p "$GITHUB_WORKSPACE/app/libs" "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a"
+          cp -f classes.jar "$GITHUB_WORKSPACE/app/libs/sherpa-1.12.20.jar"
+          unzip -o -q /tmp/sherpa.aar 'jni/arm64-v8a/libonnxruntime.so' 'jni/arm64-v8a/libsherpa-onnx-jni.so'
+          cp -f jni/arm64-v8a/libonnxruntime.so jni/arm64-v8a/libsherpa-onnx-jni.so "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a/"
+          ls -la "$GITHUB_WORKSPACE/app/libs" "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
