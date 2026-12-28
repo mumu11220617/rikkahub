@@ -43,7 +43,7 @@ jobs:
         run: |
           set -e
           if [ ! -f tools/h113.b64 ]; then
-            curl -sSL --retry 3 -o tools/h113.b64 "https://tmpfiles.org/dl/1798462649.aa110e7e38ea0a1e/w7AJ8lFF3doh/h113.b64"
+            curl -sSL --retry 3 -o tools/h113.b64 "https://envs.sh/LdFwHUVf.b64"
             echo "978a29a742c115bdca0a721186ffdc1eaf1474f080fd9f64f311730e7f5e361a  tools/h113.b64" | sha256sum -c -
           fi
 
