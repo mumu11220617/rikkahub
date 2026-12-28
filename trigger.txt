@@ -1,1 +1,1 @@
-build h114 2026-12-27 - 语音失败原因 + 去开权限
+build h115 2026-12-28 - sherpa keep 规则（修 Failed to get field ID）
